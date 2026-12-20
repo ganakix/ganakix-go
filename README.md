@@ -5,6 +5,12 @@ library only.
 
 > Preview release, version 0.1.0. Module path: `github.com/ganakix/ganakix-go`.
 
+## Install
+
+```sh
+go get github.com/ganakix/ganakix-go
+```
+
 ## Quickstart
 
 ```go

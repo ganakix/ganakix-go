@@ -1,0 +1,22 @@
+name: Publish
+
+# Runs only when a version tag (v0.1.0) is pushed. Go has no store to log in to:
+# the tag is the release. This asks the Go module proxy for it, so
+# pkg.go.dev lists it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+      - run: go vet ./... && go test ./...
+      - run: curl -fsS "https://proxy.golang.org/github.com/ganakix/ganakix-go/@v/${GITHUB_REF_NAME}.info"
